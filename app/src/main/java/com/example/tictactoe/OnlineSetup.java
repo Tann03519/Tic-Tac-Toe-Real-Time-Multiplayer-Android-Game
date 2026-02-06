@@ -16,7 +16,6 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.firebase.Firebase;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
@@ -25,7 +24,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Random;
 
 public class OnlineSetup extends AppCompatActivity {
@@ -77,7 +75,7 @@ public class OnlineSetup extends AppCompatActivity {
 
     private void loadAvailableRooms() {
         DatabaseReference gamesRef = FirebaseDatabase.getInstance(
-                        "https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app")
+                        "https://tictac-78d18-default-rtdb.firebaseio.com/")
                 .getReference("games");
 
         gamesRef.get().addOnSuccessListener(snapshot -> {
@@ -123,7 +121,7 @@ public class OnlineSetup extends AppCompatActivity {
 
     public void createGameOnline(View view){
         //FirebaseDatabase database = FirebaseDatabase.getInstance();
-        FirebaseDatabase database = FirebaseDatabase.getInstance("https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app");
+        FirebaseDatabase database = FirebaseDatabase.getInstance("https://tictac-78d18-default-rtdb.firebaseio.com/");
         DatabaseReference gamesref = database.getReference("games");
 
         int roomId = new Random().nextInt(9000)+1000;
@@ -166,7 +164,7 @@ public class OnlineSetup extends AppCompatActivity {
             return;
         }
 
-        DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app")
+        DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictac-78d18-default-rtdb.firebaseio.com/")
                 .getReference("games")
                 .child(roomCode);
 

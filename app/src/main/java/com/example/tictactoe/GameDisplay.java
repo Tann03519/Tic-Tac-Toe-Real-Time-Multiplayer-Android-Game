@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -99,7 +98,7 @@ public class GameDisplay extends AppCompatActivity {
 
 
         if (isOnline){
-            DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app").getReference("games").child(roomCode);
+            DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictac-78d18-default-rtdb.firebaseio.com/").getReference("games").child(roomCode);
 
             roomRef.addValueEventListener(new ValueEventListener() {
                 @Override
@@ -324,12 +323,12 @@ public class GameDisplay extends AppCompatActivity {
     public void playAgainButtonClick(View view){
         //online
         if (roomCode!=null && isOnline){
-//            FirebaseDatabase.getInstance("https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app")
+//            FirebaseDatabase.getInstance("https://tictac-78d18-default-rtdb.firebaseio.com/")
 //                    .getReference("games")
 //                    .child(roomCode)
 //                    .child("restartRequest")
 //                    .setValue(isHost?1:2);
-            DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app")
+            DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictac-78d18-default-rtdb.firebaseio.com/")
                     .getReference("games")
                     .child(roomCode);
 
@@ -359,7 +358,7 @@ public class GameDisplay extends AppCompatActivity {
     public void homeButtonClick(View view){
 
         if (roomCode!=null){
-            FirebaseDatabase.getInstance("https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app")
+            FirebaseDatabase.getInstance("https://tictac-78d18-default-rtdb.firebaseio.com/")
                     .getReference("games")
                     .child(roomCode)
                     .child("left")
@@ -367,7 +366,7 @@ public class GameDisplay extends AppCompatActivity {
         }
 
 //        if (isHost){
-//            FirebaseDatabase.getInstance("https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app")
+//            FirebaseDatabase.getInstance("https://tictac-78d18-default-rtdb.firebaseio.com/")
 //                    .getReference("games")
 //                    .child(roomCode)
 //                    .removeValue();

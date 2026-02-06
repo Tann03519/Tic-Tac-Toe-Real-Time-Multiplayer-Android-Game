@@ -5,7 +5,6 @@ import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.Button;
@@ -16,7 +15,6 @@ import androidx.annotation.Nullable;
 
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.ktx.Firebase;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -111,7 +109,7 @@ public class TicTacToeBoard extends View {
 //                    invalidate();
 //
 //                    if (isOnline && roomCode != null){
-//                        DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app")
+//                        DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictac-78d18-default-rtdb.firebaseio.com/")
 //                                .getReference("games").child(roomCode);
 //
 //                        Map<String, Object> move = new HashMap<>();
@@ -137,7 +135,7 @@ public class TicTacToeBoard extends View {
 //                }
 //            }
             if (isOnline && roomCode!=null){
-                DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app")
+                DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictac-78d18-default-rtdb.firebaseio.com/")
                                 .getReference("games").child(roomCode);
 
                 roomRef.child("turn").get().addOnSuccessListener(snapshot -> {
@@ -168,7 +166,7 @@ public class TicTacToeBoard extends View {
             invalidate();
 
             if (isOnline && roomCode != null) {
-                DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app")
+                DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictac-78d18-default-rtdb.firebaseio.com/")
                         .getReference("games").child(roomCode);
 
                 // Gửi nước đi lên Firebase
@@ -189,7 +187,7 @@ public class TicTacToeBoard extends View {
                 invalidate();
 
                 if (isOnline && roomCode != null && game.getWinnerPlayer() >= 0){
-                    DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app")
+                    DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictac-78d18-default-rtdb.firebaseio.com/")
                             .getReference("games").child(roomCode);
 
                     roomRef.child("winner").setValue(game.getWinnerPlayer());
@@ -420,7 +418,7 @@ public class TicTacToeBoard extends View {
         game.setPlayer(1);
         updatePlayerTurnDisplay();
         hasWinner = false;
-//        DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictactoe-9bae8-default-rtdb.asia-southeast1.firebasedatabase.app")
+//        DatabaseReference roomRef = FirebaseDatabase.getInstance("https://tictac-78d18-default-rtdb.firebaseio.com/")
 //                .getReference("games").child(roomCode);
 //        roomRef.child("winner").removeValue();
     }

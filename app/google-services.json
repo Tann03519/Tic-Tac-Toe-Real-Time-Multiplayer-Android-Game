@@ -1,13 +1,14 @@
 {
   "project_info": {
-    "project_number": "750549582133",
-    "project_id": "tictactoe-9bae8",
-    "storage_bucket": "tictactoe-9bae8.firebasestorage.app"
+    "project_number": "940950850373",
+    "firebase_url": "https://tictac-78d18-default-rtdb.firebaseio.com",
+    "project_id": "tictac-78d18",
+    "storage_bucket": "tictac-78d18.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:750549582133:android:30ca9d65d09557b93c4c7c",
+        "mobilesdk_app_id": "1:940950850373:android:f45b89f0ee0136a6660c2c",
         "android_client_info": {
           "package_name": "com.example.tictactoe"
         }
@@ -15,7 +16,26 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyD2p--ivm7-9lwyvY5IZgjjJdXRa5-0h3Y"
+          "current_key": "AIzaSyDPKoTNA1t9UXZgRvTGWfsn9b1UlPw-Z8M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:940950850373:android:e87b951d5802f950660c2c",
+        "android_client_info": {
+          "package_name": "com.example.tictactoenew"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPKoTNA1t9UXZgRvTGWfsn9b1UlPw-Z8M"
         }
       ],
       "services": {
